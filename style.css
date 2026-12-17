@@ -668,6 +668,15 @@ a:hover {
     background: var(--accent-strong);
 }
 
+.btn.btn-mint {
+    background: #8fbfa6;
+    color: #14211b;
+}
+
+.btn.btn-mint:hover {
+    background: #9dccb4;
+}
+
 .btn-ghost {
     background: var(--neu-surface);
     color: var(--ink);
@@ -1085,6 +1094,151 @@ a:hover {
 
 .contact-section {
     padding-top: 1.5rem;
+}
+
+.contact-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+    gap: 1.75rem 2.25rem;
+    align-items: center;
+}
+
+.contact-intro h2 {
+    font-family: var(--font-serif);
+    color: var(--ink);
+}
+
+.contact-intro .contact-availability {
+    color: var(--muted);
+}
+
+.contact-choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.35rem;
+}
+
+.contact-choice .btn {
+    min-height: 56px;
+    min-width: 13rem;
+    padding-inline: 1.35rem;
+}
+
+.contact-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.15rem;
+    color: var(--ink);
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.socials-card {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 1.2rem 1.15rem 1.1rem;
+    box-shadow: var(--shadow);
+}
+
+.socials-card h3 {
+    margin: 0 0 0.9rem;
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+}
+
+.qr-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+}
+
+.qr-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+}
+
+.qr-card img {
+    width: 100%;
+    height: auto;
+    padding: 0.45rem;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 18px rgba(20, 19, 17, 0.12);
+}
+
+.qr-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.socials-rule {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 1rem 0 0.9rem;
+}
+
+#email-panel {
+    margin-top: 1.2rem;
+}
+
+.booking-dialog {
+    width: min(920px, calc(100vw - 1.5rem));
+    max-height: calc(100vh - 1.5rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--bg-raised);
+    color: var(--ink);
+}
+
+.booking-dialog::backdrop {
+    background: rgba(20, 19, 17, 0.62);
+}
+
+.booking-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.booking-toolbar h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+}
+
+.booking-soon {
+    padding: 1.35rem 1.15rem 1.45rem;
+}
+
+.booking-soon p {
+    margin-bottom: 1rem;
+}
+
+.booking-frame {
+    display: block;
+    width: 100%;
+    height: min(70vh, 680px);
+    border: 0;
+    background: #fff;
+}
+
+.booking-fallback {
+    padding: 0.75rem 1rem 1rem;
 }
 
 .contact-stage {
@@ -2076,6 +2230,18 @@ html.motion .contact-reveal.is-in {
 }
 
 @media (max-width: 860px) {
+    .contact-split {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-choice {
+        flex-direction: column;
+    }
+
+    .contact-choice .btn {
+        width: 100%;
+    }
+
     .contact-stage {
         display: flex;
         flex-direction: column;
