@@ -23,10 +23,12 @@ Use the anon key only. Do not put a service role key in the repository.
 2. Create a GitHub OAuth app at [github.com/settings/developers](https://github.com/settings/developers).
 3. Set the GitHub OAuth app authorization callback URL to `https://guvthasbpooysrjkzigw.supabase.co/auth/v1/callback`.
 4. Paste the GitHub client id and client secret into the Supabase GitHub provider.
-5. In Authentication, then URL configuration, set the site URL to `https://kathleah17.github.io/Kathleah_portfolio-2026`.
+5. In Authentication, then URL configuration, set the site URL to `https://kathleah17.github.io/kathleah-admin-it-digital-marketing/`.
 6. Add these redirect URLs:
-   - `https://kathleah17.github.io/Kathleah_portfolio-2026/admin.html`
+   - `https://kathleah17.github.io/kathleah-admin-it-digital-marketing/admin.html`
+   - `https://kathleah17.github.io/kathleah-admin-it-digital-marketing/**`
    - `http://127.0.0.1:8765/admin.html` if you want to sign in from a local preview
+7. On the GitHub OAuth app, set the homepage to `https://kathleah17.github.io/kathleah-admin-it-digital-marketing/`. Leave the authorization callback URL as `https://guvthasbpooysrjkzigw.supabase.co/auth/v1/callback`.
 
 ## 4. Add yourself as the only editor
 
@@ -58,7 +60,7 @@ The inquiries inbox and expertise essays need a second SQL file. In the SQL edit
 There is no public sign-up form.
 
 1. In Supabase, open Authentication, then Users, then Add user. Create the email and password there.
-2. Turn on the Email provider if it is off. For “Forgot password”, set the redirect URL to `https://kathleah17.github.io/Kathleah_portfolio-2026/admin.html`.
+2. Turn on the Email provider if it is off. For “Forgot password”, set the redirect URL to `https://kathleah17.github.io/kathleah-admin-it-digital-marketing/admin.html`.
 3. Sign in once on `admin.html` with that email. If it is a different user from GitHub, the page shows a second user id. Add it:
 
 ```sql
@@ -74,7 +76,15 @@ Run `supabase/migrations/20261124081500_theme_settings.sql` in the SQL editor. T
 
 The Theme view in `admin.html` edits Primary and Secondary, and can add Third and Fourth. Dark colors are generated from the light colors. Reset to auto puts a generated color back. Reset to default restores the original palette. Until this SQL is applied, the site keeps the colors in `style.css`.
 
-## 9. Keyboard shortcut
+## 9. Certificates
+
+Run `supabase/migrations/20261217081400_certificates.sql` in the SQL editor. It creates `public.certificates`, a private `public.certificate_files` table, and a private Storage bucket named `certificates-private`.
+
+The three seeded rows are sample placeholders and stay unpublished, so the public page says certificates are coming soon. Add real certificates in the admin Certificates view. The image saved for visitors is a smaller watermarked preview in the public `portfolio` bucket. The original file stays in `certificates-private`, which only an allowlisted admin can open.
+
+Do not publish a certificate she has not earned. A future PL-300 entry can be added later, after she earns it.
+
+## 10. Keyboard shortcut
 
 `js/admin-shortcut.js` holds `ADMIN_SHORTCUT`. The default is `TODO-SET-CODE`. Change that string to a private phrase. Typing it on a public page only redirects to `admin.html`. The code is visible in public JavaScript, so it is not a password and it does not grant access. Supabase sign-in and `public.is_admin()` remain the protection.
 

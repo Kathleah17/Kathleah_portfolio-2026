@@ -74,6 +74,52 @@ window.EXPERTISE = [
     }
 ];
 
+/* Unpublished samples only. The public page hides these until published is true. */
+window.CERTIFICATES = [
+    {
+        id: "11111111-1111-4111-8111-111111111101",
+        title: "SAMPLE: Admin certificate",
+        issuer: "SAMPLE issuer",
+        category: "admin",
+        issued_on: null,
+        credential_id: "",
+        verify_url: "",
+        image_url: "",
+        summary: "SAMPLE placeholder. This is not a credential Kathleah has earned. Replace it with a real certificate before publishing.",
+        sort_order: 10,
+        published: false,
+        sample: true
+    },
+    {
+        id: "11111111-1111-4111-8111-111111111102",
+        title: "SAMPLE: IT support certificate",
+        issuer: "SAMPLE issuer",
+        category: "it",
+        issued_on: null,
+        credential_id: "",
+        verify_url: "",
+        image_url: "",
+        summary: "SAMPLE placeholder. This is not a credential Kathleah has earned. Replace it with a real certificate before publishing.",
+        sort_order: 20,
+        published: false,
+        sample: true
+    },
+    {
+        id: "11111111-1111-4111-8111-111111111103",
+        title: "SAMPLE: Social media and digital marketing certificate",
+        issuer: "SAMPLE issuer",
+        category: "social",
+        issued_on: null,
+        credential_id: "",
+        verify_url: "",
+        image_url: "",
+        summary: "SAMPLE placeholder. This is not a credential Kathleah has earned. Replace it with a real certificate before publishing.",
+        sort_order: 30,
+        published: false,
+        sample: true
+    }
+];
+
 window.SKILLS = [
     { title: "Admin and IT support", items: ["Admin", "IT support"] },
     { title: "Power BI and data", items: ["Power BI development", "Power BI analysis", "Data analytics", "AI integrated with Power BI"] },

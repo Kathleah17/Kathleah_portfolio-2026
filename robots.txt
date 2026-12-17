@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /Kathleah_portfolio-2026/admin.html
+Disallow: /kathleah-admin-it-digital-marketing/admin.html
 
-Sitemap: https://kathleah17.github.io/Kathleah_portfolio-2026/sitemap.xml
+Sitemap: https://kathleah17.github.io/kathleah-admin-it-digital-marketing/sitemap.xml

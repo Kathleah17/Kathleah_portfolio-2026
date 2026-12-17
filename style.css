@@ -1948,7 +1948,161 @@ html.motion .contact-reveal.is-in {
     }
 }
 
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.cert-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    background: var(--glass);
+    color: var(--ink);
+    box-shadow: var(--glass-shadow);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cert-thumb {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 160px;
+    aspect-ratio: 4 / 3;
+    background: var(--photo-bg) center / cover no-repeat;
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.cert-shield {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+}
+
+.cert-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.9rem 0.95rem 1rem;
+}
+
+.cert-body strong {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+}
+
+.cert-empty h2 {
+    font-family: var(--font-serif);
+    margin-bottom: 0.4rem;
+}
+
+.certificate-dialog {
+    width: min(860px, calc(100vw - 1.5rem));
+    max-height: calc(100vh - 1.5rem);
+    margin: auto;
+    padding: 0 0 1rem;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--bg-raised);
+    color: var(--ink);
+}
+
+.certificate-dialog .booking-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem 0.4rem;
+}
+
+.certificate-dialog .booking-toolbar h2 {
+    flex: 1;
+    margin: 0;
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    line-height: 1.2;
+}
+
+.certificate-dialog .booking-toolbar .btn {
+    flex: 0 0 auto;
+}
+
+.certificate-dialog::backdrop {
+    background: rgba(20, 19, 17, 0.62);
+}
+
+.certificate-dialog-body {
+    padding: 0 1rem;
+}
+
+.certificate-dialog .cert-thumb {
+    min-height: 280px;
+    margin-bottom: 0.8rem;
+    border-radius: 14px;
+}
+
+.cert-admin-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--line);
+}
+
+.cert-print-note {
+    display: none;
+}
+
+.certificates-page,
+.certificates-page * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.certs-shielded .cert-thumb,
+.certs-shielded .certificate-dialog .cert-thumb {
+    filter: blur(16px);
+}
+
+#certificates-teaser .btn {
+    margin-top: 1rem;
+}
+
+@media (max-width: 700px) {
+    .cert-admin-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
 @media print {
+    .cert-grid,
+    .cert-card,
+    .cert-thumb,
+    .certificate-dialog,
+    #certificate-filters {
+        display: none !important;
+    }
+
+    .cert-print-note {
+        display: block !important;
+        font-weight: 700;
+    }
+
     .site-header,
     .skip-link,
     .folder-tabs,
