@@ -220,12 +220,16 @@
             var href = value;
             if (!isPlaceholder(value)) {
                 if (key === "email") {
-                    href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(value);
-                } else if (key === "whatsapp") {
+                    href = "mailto:" + value;
+                } else if (key === "whatsapp" && String(value).indexOf("http") !== 0) {
                     href = "https://wa.me/" + String(value).replace(/\D/g, "");
                 }
             }
             wireExternal(anchor, href, label, true);
+            if (key === "email" && !isPlaceholder(value)) {
+                anchor.removeAttribute("target");
+                anchor.removeAttribute("rel");
+            }
             if (!anchor.dataset.bound) {
                 anchor.dataset.bound = "1";
                 anchor.addEventListener("click", function (event) {

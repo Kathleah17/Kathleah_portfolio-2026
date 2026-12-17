@@ -29,13 +29,13 @@ insert into public.skill_groups (title, items, sort_order, published) values
 insert into public.contact (id, email, whatsapp, linkedin, pinterest, instagram, facebook, x, github, resume)
 values (
     1,
-    'TODO: add Gmail address',
-    'TODO: add WhatsApp number',
-    'TODO: add LinkedIn URL',
+    'kathleaht17@gmail.com',
+    'https://wa.me/639569739167?s=t',
+    'https://www.linkedin.com/in/kathleah-tampus-458592288',
     'TODO: add Pinterest URL',
-    'TODO: add Instagram URL',
-    'TODO: add Facebook URL',
-    'TODO: add X URL',
+    'https://www.instagram.com/kitkathkit_x_x',
+    'https://www.facebook.com/kat.catskid',
+    'https://x.com/KathMari1217',
     'https://github.com/Kathleah17',
     'TODO: add resume.pdf at the site root and link it here'
 )

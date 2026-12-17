@@ -53,7 +53,8 @@ window.CONTENT_READY = (function () {
         }
         if (contact && window.CONTACT) {
             ["email", "whatsapp", "linkedin", "pinterest", "instagram", "facebook", "x", "github", "resume"].forEach(function (key) {
-                if (contact[key]) window.CONTACT[key] = contact[key];
+                if (!contact[key] || String(contact[key]).indexOf("TODO") === 0) return;
+                window.CONTACT[key] = contact[key];
             });
         }
         if (projects.length && window.PROJECTS) {
