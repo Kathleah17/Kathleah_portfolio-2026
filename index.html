@@ -306,40 +306,70 @@
                         </div>
                     </div>
                 </div>
-                <form id="inquiry-form" class="inquiry-form contact-form-card contact-reveal" novalidate>
-                    <h3>Send a message</h3>
-                    <p class="note">This saves a note for Kathleah. It does not send email by itself.</p>
-                    <label class="hp-field">Company website <input name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true"></label>
-                    <div class="form-grid">
-                        <label class="float-field">
-                            <input name="name" placeholder=" " required maxlength="120" autocomplete="name">
-                            <span>Name</span>
-                        </label>
-                        <label class="float-field">
-                            <input name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email">
-                            <span>Email</span>
-                        </label>
-                        <label class="float-field">
-                            <input name="company" placeholder=" " maxlength="160" autocomplete="organization">
-                            <span>Company</span>
-                        </label>
-                        <label class="float-field">
-                            <input name="role" placeholder=" " maxlength="160" autocomplete="organization-title">
-                            <span>Role</span>
-                        </label>
-                        <label class="float-field span-2">
-                            <textarea name="message" placeholder=" " required maxlength="4000" rows="4"></textarea>
-                            <span>Message</span>
-                        </label>
+                <div class="contact-form-card contact-reveal">
+                    <h3 id="contact-choice-title">How should we connect?</h3>
+                    <p class="note">Choose a meeting or an email. Either one works on its own.</p>
+                    <div class="choice-grid">
+                        <button class="choice-card" type="button" id="schedule-meeting">
+                            <strong>Schedule a meeting</strong>
+                            <span>Book an online meeting. Google Calendar holds the time and the Meet link.</span>
+                        </button>
+                        <button class="choice-card" type="button" id="reveal-email" aria-expanded="false" aria-controls="email-panel">
+                            <strong>Send an email</strong>
+                            <span>Open a message form, or write from your own mail app.</span>
+                        </button>
                     </div>
-                    <button class="btn contact-submit" type="submit">Send message</button>
-                    <p id="inquiry-status" class="status" role="status" hidden></p>
-                </form>
+                    <div id="email-panel" hidden>
+                        <a class="btn" id="email-me" href="#contact">Email me<span class="link-status" hidden>To add</span></a>
+                        <form id="inquiry-form" class="inquiry-form" novalidate>
+                            <p class="note">Kathleah reads this and writes back herself. There is no automatic reply.</p>
+                            <label class="hp-field">Company website <input name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true"></label>
+                            <div class="form-grid">
+                                <label class="float-field">
+                                    <input name="name" placeholder=" " required maxlength="120" autocomplete="name">
+                                    <span>Name</span>
+                                </label>
+                                <label class="float-field">
+                                    <input name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email">
+                                    <span>Email</span>
+                                </label>
+                                <label class="float-field">
+                                    <input name="company" placeholder=" " maxlength="160" autocomplete="organization">
+                                    <span>Company</span>
+                                </label>
+                                <label class="float-field">
+                                    <input name="role" placeholder=" " maxlength="160" autocomplete="organization-title">
+                                    <span>Role</span>
+                                </label>
+                                <label class="float-field span-2">
+                                    <textarea name="message" placeholder=" " required maxlength="4000" rows="4"></textarea>
+                                    <span>Message</span>
+                                </label>
+                            </div>
+                            <button class="btn contact-submit" type="submit">Send message</button>
+                            <p id="inquiry-status" class="status" role="status" hidden></p>
+                        </form>
+                    </div>
+                </div>
                 <div class="contact-pending">
                     <h3 id="contact-todo-title" class="contact-todo-title">Still to add</h3>
                     <ul class="todo-list" id="contact-todo-list"></ul>
                 </div>
             </div>
+            <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-dialog-title">
+                <div class="booking-toolbar">
+                    <h3 id="booking-dialog-title">Schedule a meeting</h3>
+                    <button class="btn btn-ghost" type="button" id="close-booking">Close</button>
+                </div>
+                <div class="booking-soon" id="booking-soon" hidden>
+                    <p>Scheduling opens soon. Send an email instead.</p>
+                    <button class="btn" type="button" id="booking-email-instead">Send an email</button>
+                </div>
+                <div class="booking-live" id="booking-live" hidden>
+                    <iframe class="booking-frame" id="booking-frame" title="Schedule a meeting with Kathleah" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <p class="booking-fallback"><a id="booking-tab" href="#contact" target="_blank" rel="noopener noreferrer">Open in new tab</a></p>
+                </div>
+            </dialog>
         </section>
     </main>
 

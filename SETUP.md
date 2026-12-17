@@ -68,12 +68,37 @@ values ('PASTE-EMAIL-USER-ID', null);
 
 Linking the email identity to the existing GitHub user in the Supabase dashboard is an alternative. Then one `public.admins` row covers both sign-in methods. Writes still depend on that allowlist and row level security, not on which button was used.
 
-## 8. Keyboard shortcut
+## 8. Meeting booking and email notification
+
+These are separate. The site still works if only one of them is filled in.
+
+### Google Calendar appointment schedule
+
+1. Sign in to Google Calendar as kathleaht17@gmail.com.
+2. Open Create, then Appointment schedule.
+3. Set the meeting length and the hours she is free. Turn on Google Meet so the booking page adds a Meet link.
+4. Save the schedule. Open the booking page and copy its link. It looks like `https://calendar.google.com/calendar/appointments/schedules/...`.
+5. Paste that link in `admin.html` under Contact & Socials, in Booking page URL, and save. Until the `booking_url` column exists, run the SQL in `supabase/migrations/20261217074200_contact_booking.sql` first.
+6. For a static fallback before Supabase has the column, replace `TODO-BOOKING-URL` in `js/contact.js` (`bookingUrl`).
+
+While the value is still `TODO-BOOKING-URL`, the Schedule a meeting card explains that scheduling opens soon and points visitors to email. It does not load an empty frame.
+
+### Web3Forms
+
+1. Open [web3forms.com](https://web3forms.com) and create an access key for kathleaht17@gmail.com.
+2. Leave the autoresponder off. She confirms any reply herself.
+3. Paste the access key over `TODO-WEB3FORMS-KEY` in `js/contact.js` (`web3formsKey`). The key is public by design. Do not put a service role key here.
+
+Until that placeholder is replaced, the contact form still saves to `public.inquiries` and skips the email step. The Email me button uses the Gmail address from the contact row and does not need Web3Forms.
+
+## 9. Keyboard shortcut
 
 `js/admin-shortcut.js` holds `ADMIN_SHORTCUT`. The default is `TODO-SET-CODE`. Change that string to a private phrase. Typing it on a public page only redirects to `admin.html`. The code is visible in public JavaScript, so it is not a password and it does not grant access. Supabase sign-in and `public.is_admin()` remain the protection.
 
 ## What to edit later
 
 - Contact links and the hiring email address: the Contact form in `admin.html`, or `js/contact.js` before Supabase is connected.
+- The meeting link: Booking page URL in that same Contact form, or `bookingUrl` in `js/contact.js`.
+- The email notification key: `web3formsKey` in `js/contact.js`.
 - Projects, tech stack, and Power BI files: the Projects form. Uploads go to the `portfolio` bucket and the public URL is stored on the row.
 - A chip is hidden when its URL is empty. A value that starts with `TODO:` stays visible as a placeholder.

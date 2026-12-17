@@ -254,10 +254,27 @@
             }
         }
 
+        var emailMe = document.getElementById("email-me");
+        if (emailMe) {
+            if (isPlaceholder(contact.email)) {
+                wireExternal(emailMe, contact.email, "Email me", true);
+            } else {
+                emailMe.href = "mailto:" + contact.email;
+                emailMe.removeAttribute("target");
+                emailMe.removeAttribute("rel");
+                emailMe.classList.remove("is-todo");
+                emailMe.removeAttribute("aria-disabled");
+                emailMe.setAttribute("aria-label", "Email me");
+                var emailMeStatus = emailMe.querySelector(".link-status");
+                if (emailMeStatus) emailMeStatus.hidden = true;
+            }
+        }
+
         var todoList = document.getElementById("contact-todo-list");
         if (todoList) {
             todoList.textContent = "";
             Object.keys(contact).forEach(function (key) {
+                if (key === "bookingUrl" || key === "web3formsKey") return;
                 if (!isPlaceholder(contact[key])) return;
                 var item = document.createElement("li");
                 item.textContent = contact[key];
@@ -488,6 +505,99 @@
         }
     }
 
+    function configPlaceholder(value) {
+        return !value || String(value).indexOf("TODO") === 0;
+    }
+
+    function bookingLink() {
+        var value = window.CONTACT && window.CONTACT.bookingUrl;
+        if (configPlaceholder(value)) return "";
+        if (!/^https:\/\//i.test(String(value))) return "";
+        return String(value);
+    }
+
+    function showEmailPanel() {
+        var panel = document.getElementById("email-panel");
+        var toggle = document.getElementById("reveal-email");
+        if (!panel) return;
+        panel.hidden = false;
+        if (toggle) toggle.setAttribute("aria-expanded", "true");
+        var name = panel.querySelector("[name='name']");
+        if (name) name.focus();
+    }
+
+    function openBooking() {
+        var dialog = document.getElementById("booking-dialog");
+        var soon = document.getElementById("booking-soon");
+        var live = document.getElementById("booking-live");
+        var frame = document.getElementById("booking-frame");
+        var tab = document.getElementById("booking-tab");
+        if (!dialog || !soon || !live) return;
+        var url = bookingLink();
+        if (!url) {
+            soon.hidden = false;
+            live.hidden = true;
+            if (frame) frame.removeAttribute("src");
+        } else {
+            soon.hidden = true;
+            live.hidden = false;
+            if (frame && frame.getAttribute("src") !== url) frame.setAttribute("src", url);
+            if (tab) tab.href = url;
+        }
+        if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+    }
+
+    var scheduleButton = document.getElementById("schedule-meeting");
+    if (scheduleButton && !scheduleButton.dataset.bound) {
+        scheduleButton.dataset.bound = "1";
+        scheduleButton.addEventListener("click", openBooking);
+    }
+    var closeBooking = document.getElementById("close-booking");
+    if (closeBooking && !closeBooking.dataset.bound) {
+        closeBooking.dataset.bound = "1";
+        closeBooking.addEventListener("click", function () {
+            var dialog = document.getElementById("booking-dialog");
+            if (dialog && dialog.close) dialog.close();
+        });
+    }
+    var bookingEmail = document.getElementById("booking-email-instead");
+    if (bookingEmail && !bookingEmail.dataset.bound) {
+        bookingEmail.dataset.bound = "1";
+        bookingEmail.addEventListener("click", function () {
+            var dialog = document.getElementById("booking-dialog");
+            if (dialog && dialog.close) dialog.close();
+            showEmailPanel();
+        });
+    }
+    var revealEmail = document.getElementById("reveal-email");
+    if (revealEmail && !revealEmail.dataset.bound) {
+        revealEmail.dataset.bound = "1";
+        revealEmail.addEventListener("click", showEmailPanel);
+    }
+
+    function notifyWeb3Forms(payload) {
+        var key = window.CONTACT && window.CONTACT.web3formsKey;
+        if (configPlaceholder(key)) return Promise.resolve("skipped");
+        return fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+                access_key: key,
+                subject: "Portfolio message from " + payload.name,
+                from_name: payload.name,
+                name: payload.name,
+                email: payload.email,
+                message: payload.message,
+                company: payload.company,
+                role: payload.role
+            })
+        }).then(function (response) {
+            return response.ok ? "sent" : "failed";
+        }).catch(function () {
+            return "failed";
+        });
+    }
+
     var inquiryForm = document.getElementById("inquiry-form");
     if (inquiryForm && !inquiryForm.dataset.bound) {
         inquiryForm.dataset.bound = "1";
@@ -500,7 +610,7 @@
                 status.classList.toggle("is-error", !!isError);
             }
             if (inquiryForm.elements.company_website.value) {
-                say("Message received.");
+                say("Thanks, I'll get back to you.");
                 inquiryForm.reset();
                 return;
             }
@@ -516,28 +626,33 @@
                 return;
             }
             var ready = window.CONTENT_READY || Promise.resolve(false);
+            var saved = false;
             ready.then(function () {
                 var cfg = window.SUPABASE_CONFIG || {};
-                if (!window.SUPABASE_CLIENT || !cfg.url) {
-                    say("The inbox is not ready yet. Use Email or Hiring? Send an inquiry instead.", true);
-                    return null;
-                }
-                return window.SUPABASE_CLIENT.from("inquiries").insert({
-                    name: payload.name,
-                    email: payload.email,
-                    company: payload.company || null,
-                    role: payload.role || null,
-                    message: payload.message
-                });
-            }).then(function (result) {
-                if (!result) return;
-                if (result.error) say("The message was not saved. Use Email or Hiring? Send an inquiry instead.", true);
-                else {
-                    say("Message received. Kathleah can read it in the admin inbox.");
+                var insert = (!window.SUPABASE_CLIENT || !cfg.url)
+                    ? Promise.resolve("skipped")
+                    : window.SUPABASE_CLIENT.from("inquiries").insert({
+                        name: payload.name,
+                        email: payload.email,
+                        company: payload.company || null,
+                        role: payload.role || null,
+                        message: payload.message
+                    }).then(function (result) {
+                        return result.error ? "failed" : "saved";
+                    }).catch(function () { return "failed"; });
+                return Promise.all([insert, notifyWeb3Forms(payload)]);
+            }).then(function (results) {
+                var inbox = results[0];
+                var mail = results[1];
+                saved = inbox === "saved" || mail === "sent";
+                if (saved) {
+                    say("Thanks, I'll get back to you.");
                     inquiryForm.reset();
+                    return;
                 }
+                say("The message was not saved. Use Email me instead.", true);
             }).catch(function () {
-                say("The message was not saved. Use Email or Hiring? Send an inquiry instead.", true);
+                if (!saved) say("The message was not saved. Use Email me instead.", true);
             });
         });
     }

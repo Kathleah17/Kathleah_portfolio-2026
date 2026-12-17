@@ -54,6 +54,7 @@ window.CONTENT_READY = (function () {
             ["email", "whatsapp", "linkedin", "pinterest", "instagram", "facebook", "x", "github", "resume"].forEach(function (key) {
                 if (contact[key]) window.CONTACT[key] = contact[key];
             });
+            if (contact.booking_url) window.CONTACT.bookingUrl = contact.booking_url;
         }
         if (projects.length && window.PROJECTS) {
             window.PROJECTS = projects.map(function (project) {

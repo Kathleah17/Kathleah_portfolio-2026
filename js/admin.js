@@ -397,6 +397,7 @@
             experience: window.PROFILE.experience
         };
         state.contact = Object.assign({}, window.CONTACT);
+        if (state.contact.bookingUrl && !state.contact.booking_url) state.contact.booking_url = state.contact.bookingUrl;
         state.skills = (window.SKILLS || []).map(function (group) { return { title: group.title, items: group.items }; });
         state.projects = staticProjects();
         state.expertise = window.EXPERTISE || [];

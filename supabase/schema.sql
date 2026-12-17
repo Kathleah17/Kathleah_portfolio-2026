@@ -40,7 +40,9 @@ create table if not exists public.contact (
     x text,
     github text,
     resume text,
-    updated_at timestamptz not null default now()
+    booking_url text,
+    updated_at timestamptz not null default now(),
+    constraint contact_booking_url_len check (booking_url is null or char_length(booking_url) <= 1000)
 );
 
 create table if not exists public.projects (

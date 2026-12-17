@@ -725,6 +725,7 @@ a:hover {
 }
 
 .link-status {
+    margin-left: 0.45rem;
     font-size: 0.68rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -925,6 +926,111 @@ a:hover {
 .contact-form-card .note {
     margin-top: 0.35rem;
     font-size: 0.95rem;
+}
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.choice-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    min-height: 8.5rem;
+    padding: 0.95rem 0.9rem;
+    border: 0;
+    border-radius: 18px;
+    background: var(--neu-surface);
+    color: var(--ink);
+    box-shadow: var(--neu-raised);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.choice-card strong {
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+}
+
+.choice-card span {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.45;
+}
+
+.choice-card[aria-expanded="true"] {
+    box-shadow: var(--neu-inset);
+}
+
+.contact-form-card .inquiry-form {
+    margin-top: 0.85rem;
+    padding-top: 0;
+    border-top: 0;
+}
+
+#email-panel {
+    margin-top: 1rem;
+}
+
+.booking-dialog {
+    width: min(920px, calc(100vw - 1.5rem));
+    max-height: calc(100vh - 1.5rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--bg-raised);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+}
+
+.booking-dialog::backdrop {
+    background: rgba(20, 19, 17, 0.62);
+}
+
+.booking-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.booking-toolbar h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+}
+
+.booking-soon {
+    padding: 1.4rem 1.15rem 1.5rem;
+}
+
+.booking-soon p {
+    max-width: 28rem;
+    margin-bottom: 1rem;
+}
+
+.booking-frame {
+    display: block;
+    width: 100%;
+    height: min(70vh, 680px);
+    border: 0;
+    background: #fff;
+}
+
+.booking-fallback {
+    padding: 0.75rem 1rem 1rem;
+}
+
+.booking-fallback a {
+    font-weight: 700;
 }
 
 .form-grid {
@@ -1716,6 +1822,18 @@ html.motion .contact-reveal.is-in {
 
     .contact-form-card {
         margin: -1.35rem 0.7rem 0;
+    }
+
+    .choice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-dialog {
+        width: calc(100vw - 1rem);
+    }
+
+    .booking-frame {
+        height: 68vh;
     }
 
     .form-grid {
