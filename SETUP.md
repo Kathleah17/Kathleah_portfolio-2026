@@ -74,7 +74,15 @@ Run `supabase/migrations/20261124081500_theme_settings.sql` in the SQL editor. T
 
 The Theme view in `admin.html` edits Primary and Secondary, and can add Third and Fourth. Dark colors are generated from the light colors. Reset to auto puts a generated color back. Reset to default restores the original palette. Until this SQL is applied, the site keeps the colors in `style.css`.
 
-## 9. Keyboard shortcut
+## 9. Certificates
+
+Run `supabase/migrations/20261217081400_certificates.sql` in the SQL editor. It creates `public.certificates`, a private `public.certificate_files` table, and a private Storage bucket named `certificates-private`.
+
+The three seeded rows are sample placeholders and stay unpublished, so the public page says certificates are coming soon. Add real certificates in the admin Certificates view. The image saved for visitors is a smaller watermarked preview in the public `portfolio` bucket. The original file stays in `certificates-private`, which only an allowlisted admin can open.
+
+Do not publish a certificate she has not earned. A future PL-300 entry can be added later, after she earns it.
+
+## 10. Keyboard shortcut
 
 `js/admin-shortcut.js` holds `ADMIN_SHORTCUT`. The default is `TODO-SET-CODE`. Change that string to a private phrase. Typing it on a public page only redirects to `admin.html`. The code is visible in public JavaScript, so it is not a password and it does not grant access. Supabase sign-in and `public.is_admin()` remain the protection.
 

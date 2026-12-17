@@ -172,6 +172,14 @@
         if (name === "projects") renderLibrary();
         if (name === "inquiries") renderInquiries();
         if (name === "expertise") renderExpertiseAdmin();
+        if (name === "certificates" && window.mountCertificatesAdmin) {
+            window.mountCertificatesAdmin({
+                state: state,
+                client: state.preview ? null : client,
+                preview: state.preview,
+                error: state.certificatesError || ""
+            });
+        }
     }
 
     function folderName(category) {
@@ -413,6 +421,7 @@
         state.skills = (window.SKILLS || []).map(function (group) { return { title: group.title, items: group.items }; });
         state.projects = staticProjects();
         state.expertise = window.EXPERTISE || [];
+        state.certificates = (window.CERTIFICATES || []).map(function (item) { return Object.assign({}, item); });
         state.inquiries = [{
             id: "preview-sample",
             name: "Preview sample",
@@ -645,7 +654,9 @@
                 client.from("projects").select("*").order("sort_order"),
                 client.from("project_resources").select("*").order("sort_order"),
                 client.from("inquiries").select("*").order("created_at", { ascending: false }),
-                client.from("expertise").select("*").order("sort_order")
+                client.from("expertise").select("*").order("sort_order"),
+                client.from("certificates").select("*").order("sort_order"),
+                client.from("certificate_files").select("*")
             ]).then(function (results) {
                 var required = results.slice(0, 5).filter(function (result) { return result.error; })[0];
                 if (required) { fail(required.error.message); return; }
@@ -653,6 +664,13 @@
                 state.expertiseError = results[6].error ? results[6].error.message : "";
                 state.inquiries = results[5].error ? [] : (results[5].data || []);
                 state.expertise = results[6].error ? (window.EXPERTISE || []) : (results[6].data || []);
+                state.certificatesError = results[7].error ? results[7].error.message : "";
+                state.certificates = results[7].error ? (window.CERTIFICATES || []) : (results[7].data || []);
+                var files = results[8] && !results[8].error ? (results[8].data || []) : [];
+                state.certificates.forEach(function (item) {
+                    var match = files.filter(function (file) { return file.certificate_id === item.id; })[0];
+                    if (match) item.original_path = match.original_path;
+                });
                 var profile = results[0].data || {};
                 state.preview = false;
                 state.profile = profile;
