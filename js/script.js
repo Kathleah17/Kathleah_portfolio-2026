@@ -238,6 +238,9 @@
             }
         });
 
+        var mailText = document.getElementById("contact-email-text");
+        if (mailText && !isPlaceholder(contact.email)) mailText.textContent = contact.email;
+
         var hiring = document.getElementById("hiring-inquiry");
         if (hiring) {
             var hiringLabel = "Hiring? Send an inquiry";
@@ -495,6 +498,71 @@
                 skills.appendChild(card);
             });
         }
+    }
+
+    function bookingLink() {
+        var value = window.CONTACT && window.CONTACT.bookingUrl;
+        if (!value || String(value).indexOf("TODO") === 0 || String(value).indexOf("https://") !== 0) return "";
+        return String(value);
+    }
+
+    function showEmailPanel() {
+        var panel = document.getElementById("email-panel");
+        var toggle = document.getElementById("reveal-email");
+        if (!panel) return;
+        panel.hidden = false;
+        if (toggle) toggle.setAttribute("aria-expanded", "true");
+        var name = panel.querySelector("[name='name']");
+        if (name) name.focus();
+    }
+
+    function openBooking() {
+        var dialog = document.getElementById("booking-dialog");
+        var soon = document.getElementById("booking-soon");
+        var live = document.getElementById("booking-live");
+        var frame = document.getElementById("booking-frame");
+        var tab = document.getElementById("booking-tab");
+        if (!dialog) return;
+        var url = bookingLink();
+        if (!url) {
+            if (soon) soon.hidden = false;
+            if (live) live.hidden = true;
+            if (frame) frame.removeAttribute("src");
+        } else {
+            if (soon) soon.hidden = true;
+            if (live) live.hidden = false;
+            if (frame && frame.getAttribute("src") !== url) frame.setAttribute("src", url);
+            if (tab) tab.href = url;
+        }
+        if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+    }
+
+    var scheduleButton = document.getElementById("schedule-meeting");
+    if (scheduleButton && !scheduleButton.dataset.bound) {
+        scheduleButton.dataset.bound = "1";
+        scheduleButton.addEventListener("click", openBooking);
+    }
+    var closeBooking = document.getElementById("close-booking");
+    if (closeBooking && !closeBooking.dataset.bound) {
+        closeBooking.dataset.bound = "1";
+        closeBooking.addEventListener("click", function () {
+            var dialog = document.getElementById("booking-dialog");
+            if (dialog && dialog.close) dialog.close();
+        });
+    }
+    var bookingEmail = document.getElementById("booking-email-instead");
+    if (bookingEmail && !bookingEmail.dataset.bound) {
+        bookingEmail.dataset.bound = "1";
+        bookingEmail.addEventListener("click", function () {
+            var dialog = document.getElementById("booking-dialog");
+            if (dialog && dialog.close) dialog.close();
+            showEmailPanel();
+        });
+    }
+    var revealEmail = document.getElementById("reveal-email");
+    if (revealEmail && !revealEmail.dataset.bound) {
+        revealEmail.dataset.bound = "1";
+        revealEmail.addEventListener("click", showEmailPanel);
     }
 
     var inquiryForm = document.getElementById("inquiry-form");
