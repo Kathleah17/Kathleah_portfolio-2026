@@ -12,8 +12,10 @@
         else root.removeAttribute("data-theme");
 
         if (themeBtn) {
+            var label = dark ? "Switch to light theme" : "Switch to dark theme";
             themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
-            themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+            themeBtn.setAttribute("aria-label", label);
+            themeBtn.setAttribute("title", label);
         }
         if (themeText) themeText.textContent = dark ? "Light" : "Dark";
 

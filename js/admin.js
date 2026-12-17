@@ -33,9 +33,12 @@
         if (dark) document.documentElement.removeAttribute("data-theme");
         else document.documentElement.setAttribute("data-theme", "dark");
         var nowDark = !dark;
+        var label = nowDark ? "Switch to light theme" : "Switch to dark theme";
         this.setAttribute("aria-pressed", nowDark ? "true" : "false");
-        this.setAttribute("aria-label", nowDark ? "Switch to light theme" : "Switch to dark theme");
-        this.querySelector(".theme-toggle-text").textContent = nowDark ? "Light" : "Dark";
+        this.setAttribute("aria-label", label);
+        this.setAttribute("title", label);
+        var themeText = this.querySelector(".theme-toggle-text");
+        if (themeText) themeText.textContent = nowDark ? "Light" : "Dark";
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta && window.PortfolioTheme && window.PortfolioTheme.chromeColor) {
             meta.setAttribute("content", window.PortfolioTheme.chromeColor(nowDark));
