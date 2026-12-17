@@ -570,20 +570,50 @@ a:hover {
 }
 
 .hero-photo {
+    position: relative;
     margin: 0;
     aspect-ratio: 4 / 5;
     border-radius: 20px;
     overflow: hidden;
     border: 1px solid var(--line);
-    background: var(--photo-bg);
+    background-color: #d9d2c8;
     box-shadow: var(--shadow);
 }
 
+.hero-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 38%, color-mix(in srgb, var(--accent) 46%, transparent), transparent 58%),
+        linear-gradient(165deg, #3a312b 0%, #1c1815 52%, #100e0c 100%);
+    opacity: 0;
+}
+
+.hero-photo picture,
 .hero-photo img {
+    position: relative;
+    z-index: 1;
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center 18%;
+}
+
+:root[data-theme="dark"] .hero-photo {
+    background-color: #100e0c;
+}
+
+:root[data-theme="dark"] .hero-photo::before {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-photo,
+    .hero-photo::before {
+        transition: background-color 0.45s ease, opacity 0.45s ease;
+    }
 }
 
 .about-layout {
