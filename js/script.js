@@ -163,8 +163,8 @@
         whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.2A8.7 8.7 0 0 0 4.6 16.3L3.5 20.5l4.3-1.1A8.7 8.7 0 1 0 12 3.2zm4.6 12.2c-.2.6-1.1 1-1.6 1.1-.4 0-.9.2-3-.8-2.5-1-4-3.4-4.1-3.6-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5.2.5.7 1.9.8 2 .1.2.1.3 0 .5-.1.2-.2.4-.4.6l-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 1.9 1.1.8 1.9 1.1 2.2 1.2.3.1.5.1.6-.1l.6-.8c.2-.2.4-.2.6-.1.3.1 1.6.8 1.8.9.2.1.4.2.5.3.1.3-.1.9-.3 1.4z"/></svg>',
         linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 9H4v11h2.5V9zM5.2 3.8a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM20 20h-2.5v-5.6c0-1.6-.6-2.6-1.9-2.6-1 0-1.5.7-1.8 1.3-.1.2-.1.6-.1.9V20H11V9h2.4v1.5A3.2 3.2 0 0 1 16.6 9c2.3 0 3.4 1.5 3.4 4.7V20z"/></svg>',
         pinterest: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.2A8.8 8.8 0 0 0 8.4 20c-.1-.7-.2-1.8 0-2.6l1.5-6.2s-.4-.7-.4-1.8c0-1.7 1-3 2.2-3 1 0 1.5.8 1.5 1.7 0 1-.7 2.6-1 4-.3 1.2.6 2.2 1.8 2.2 2.1 0 3.6-2.7 3.6-6 0-2.5-1.7-4.3-4.8-4.3A5 5 0 0 0 7 9.4c0 1.1.3 1.8.9 2.4.2.2.2.3.1.6l-.3 1c-.1.2-.2.3-.4.2-1.3-.5-1.9-2-1.9-3.6 0-2.7 2.3-5.9 6.8-5.9 3.6 0 6 2.6 6 5.4 0 3.7-2 6.4-5 6.4-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.8-.7 1.6-1.1 2.2A8.8 8.8 0 1 0 12 3.2z"/></svg>',
-        instagram: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M8 4.5h8A3.5 3.5 0 0 1 19.5 8v8a3.5 3.5 0 0 1-3.5 3.5H8A3.5 3.5 0 0 1 4.5 16V8A3.5 3.5 0 0 1 8 4.5z"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.7" cy="7.4" r="0.9" fill="currentColor"/></svg>',
-        facebook: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.2 20v-6.2h2.1l.3-2.4h-2.4V9.8c0-.7.2-1.2 1.2-1.2h1.3V6.5c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.1-3.2 3.3v1.8H9.3v2.4h2.3V20h2.6z"/></svg>',
+        instagram: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fccc63"/><stop offset="0.35" stop-color="#f77737"/><stop offset="0.65" stop-color="#e1306c"/><stop offset="1" stop-color="#833ab4"/></linearGradient></defs><rect class="ig-mark" x="3.4" y="3.4" width="17.2" height="17.2" rx="5" fill="none" stroke="url(#ig-grad)" stroke-width="1.8"/><circle class="ig-mark" cx="12" cy="12" r="3.7" fill="none" stroke="url(#ig-grad)" stroke-width="1.8"/><circle class="ig-dot" cx="16.85" cy="7.15" r="1.05" fill="url(#ig-grad)"/></svg>',
+        facebook: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="fb-badge" cx="12" cy="12" r="10" fill="currentColor"/><path class="fb-glyph" fill="#fff" d="M13.35 18.4v-4.7h1.55l.3-1.9h-1.85V10.6c0-.55.15-.95.95-.95h1.05V7.9c-.2 0-.85-.1-1.6-.1-1.6 0-2.7.95-2.7 2.7v1.3H9.4v1.9h1.65v4.7h2.3z"/></svg>',
         x: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.7 4h2.6l-5.7 6.5L18.5 20h-4.3l-3.4-4.4L7 20H4.4l6.1-7L4.2 4h4.4l3 4L14.7 4zm-.9 14.4h1.4L8.3 5.5H6.8l7 12.9z"/></svg>',
         github: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.2a8.8 8.8 0 0 0-2.8 17.1c.4.1.6-.2.6-.4v-1.4c-2.5.5-3-1.1-3-1.1-.4-.9-.9-1.2-.9-1.2-.8-.5.1-.5.1-.5.8.1 1.3.9 1.3.9.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-2-.2-4-1-4-4.4 0-1 .3-1.8.9-2.4-.1-.2-.4-1.2.1-2.4 0 0 .8-.3 2.5.9a8.6 8.6 0 0 1 4.6 0c1.7-1.2 2.5-.9 2.5-.9.5 1.2.2 2.2.1 2.4.6.6.9 1.4.9 2.4 0 3.4-2.1 4.2-4.1 4.4.3.3.6.8.6 1.6v2.4c0 .2.2.5.6.4A8.8 8.8 0 0 0 12 3.2z"/></svg>',
         data: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 7.5c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5-3.1 2.5-7 2.5-7-1.1-7-2.5zm0 0V12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V7.5M5 12v4.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V12"/></svg>',
@@ -205,6 +205,20 @@
         if (todoText) anchor.removeAttribute("title");
     }
 
+    function balancePillRow() {
+        var row = document.querySelector(".pill-row");
+        if (!row) return;
+        var count = 0;
+        Array.prototype.forEach.call(row.children, function (child) {
+            if (!child.hidden) count += 1;
+        });
+        var cols = 4;
+        if (count <= 1) cols = 1;
+        else if (count < 4) cols = count;
+        else if (count % 4 === 1) cols = count % 3 === 1 ? 2 : 3;
+        row.setAttribute("data-cols", String(cols));
+    }
+
     function renderDynamic() {
     document.querySelectorAll("[data-icon]").forEach(function (slot) {
         var name = slot.getAttribute("data-icon");
@@ -217,18 +231,23 @@
             var key = anchor.getAttribute("data-contact");
             var value = contact[key] || "";
             var label = anchor.getAttribute("data-label") || key;
+            var shell = anchor.closest(".qr-wrap") || anchor;
+            if (!String(value).trim() || isPlaceholder(value)) {
+                shell.hidden = true;
+                return;
+            }
+            shell.hidden = false;
             var href = value;
-            if (!isPlaceholder(value)) {
-                if (key === "email") {
-                    href = "mailto:" + value;
-                } else if (key === "whatsapp" && String(value).indexOf("http") !== 0) {
-                    href = "https://wa.me/" + String(value).replace(/\D/g, "");
-                }
+            if (key === "email") {
+                href = "mailto:" + value;
+            } else if (key === "whatsapp" && String(value).indexOf("http") !== 0) {
+                href = "https://wa.me/" + String(value).replace(/\D/g, "");
             }
             wireExternal(anchor, href, label, true);
-            if (key === "email" && !isPlaceholder(value)) {
+            if (key === "email") {
                 anchor.removeAttribute("target");
                 anchor.removeAttribute("rel");
+                anchor.setAttribute("aria-label", label);
             }
             if (!anchor.dataset.bound) {
                 anchor.dataset.bound = "1";
@@ -237,9 +256,7 @@
                 });
             }
         });
-
-        var mailText = document.getElementById("contact-email-text");
-        if (mailText && !isPlaceholder(contact.email)) mailText.textContent = contact.email;
+        balancePillRow();
 
         var hiring = document.getElementById("hiring-inquiry");
         if (hiring) {
