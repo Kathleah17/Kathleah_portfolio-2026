@@ -283,67 +283,87 @@
         </section>
 
         <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-            <div class="container contact-split">
-                <div class="contact-intro">
-                    <h2 id="contact-title">Let's work together</h2>
-                    <p class="contact-availability">For a project, a role, or a conversation.</p>
-                    <div class="contact-choice">
-                        <button class="btn btn-mint" type="button" id="schedule-meeting">Schedule a meeting</button>
-                        <button class="btn btn-ghost" type="button" id="reveal-email" aria-expanded="false" aria-controls="email-panel">Send an email</button>
-                    </div>
-                    <a class="contact-mail" data-contact="email" data-label="Email" href="mailto:kathleaht17@gmail.com"><span class="icon" data-icon="mail"></span><span id="contact-email-text">kathleaht17@gmail.com</span></a>
-                    <div id="email-panel" hidden>
-                        <a class="btn btn-ghost" id="hiring-inquiry" href="mailto:kathleaht17@gmail.com">Hiring? Send an inquiry</a>
-                        <form id="inquiry-form" class="inquiry-form" novalidate>
-                            <p class="note">This saves a note for Kathleah. It does not send email by itself.</p>
-                            <label class="hp-field">Company website <input name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true"></label>
-                            <div class="form-grid">
-                                <label class="float-field">
-                                    <input name="name" placeholder=" " required maxlength="120" autocomplete="name">
-                                    <span>Name</span>
-                                </label>
-                                <label class="float-field">
-                                    <input name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email">
-                                    <span>Email</span>
-                                </label>
-                                <label class="float-field">
-                                    <input name="company" placeholder=" " maxlength="160" autocomplete="organization">
-                                    <span>Company</span>
-                                </label>
-                                <label class="float-field">
-                                    <input name="role" placeholder=" " maxlength="160" autocomplete="organization-title">
-                                    <span>Role</span>
-                                </label>
-                                <label class="float-field span-2">
-                                    <textarea name="message" placeholder=" " required maxlength="4000" rows="4"></textarea>
-                                    <span>Message</span>
-                                </label>
-                            </div>
-                            <button class="btn contact-submit" type="submit">Send message</button>
-                            <p id="inquiry-status" class="status" role="status" hidden></p>
-                        </form>
-                    </div>
-                </div>
-                <aside class="socials-card" aria-labelledby="socials-title">
-                    <h3 id="socials-title">Socials</h3>
-                    <div class="qr-pair">
-                        <a class="qr-card" data-contact="whatsapp" data-label="WhatsApp" href="https://wa.me/639569739167?s=t">
+            <div class="container contact-connect">
+                <p class="eyebrow">Contact</p>
+                <h2 id="contact-title">Let's connect</h2>
+                <p class="contact-availability">For a project, a role, or a conversation.</p>
+                <nav class="pill-row" aria-label="Contact links">
+                    <a class="contact-pill" data-contact="email" data-label="Email" href="mailto:kathleaht17@gmail.com">
+                        <span class="icon pill-icon pill-mail" data-icon="mail"></span>
+                        <span>Email</span>
+                    </a>
+                    <a class="contact-pill" data-contact="linkedin" data-label="LinkedIn" href="https://www.linkedin.com/in/kathleah-tampus-458592288">
+                        <span class="icon pill-icon pill-linkedin" data-icon="linkedin"></span>
+                        <span>LinkedIn</span>
+                    </a>
+                    <span class="qr-wrap">
+                        <a class="contact-pill" data-contact="whatsapp" data-label="WhatsApp" href="https://wa.me/639569739167?s=t">
+                            <span class="icon pill-icon pill-whatsapp" data-icon="whatsapp"></span>
+                            <span>WhatsApp</span>
+                        </a>
+                        <span class="qr-pop">
                             <img src="Assets/img/qr-whatsapp.svg" alt="QR code that opens Kathleah’s WhatsApp">
-                            <span class="qr-brand"><span class="icon" data-icon="whatsapp"></span>WhatsApp</span>
+                            <span>Scan for WhatsApp</span>
+                        </span>
+                    </span>
+                    <span class="qr-wrap">
+                        <a class="contact-pill" data-contact="instagram" data-label="Instagram" href="https://www.instagram.com/kitkathkit_x_x">
+                            <span class="icon pill-icon pill-instagram" data-icon="instagram"></span>
+                            <span>Instagram</span>
                         </a>
-                        <a class="qr-card" data-contact="instagram" data-label="Instagram" href="https://www.instagram.com/kitkathkit_x_x">
+                        <span class="qr-pop">
                             <img src="Assets/img/qr-instagram.svg" alt="QR code that opens Kathleah’s Instagram">
-                            <span class="qr-brand"><span class="icon" data-icon="instagram"></span>Instagram</span>
-                        </a>
-                    </div>
-                    <hr class="socials-rule">
-                    <div class="social-row">
-                        <a class="social-link" data-contact="linkedin" data-label="LinkedIn" href="https://www.linkedin.com/in/kathleah-tampus-458592288"><span class="icon" data-icon="linkedin"></span><span class="visually-hidden">LinkedIn</span></a>
-                        <a class="social-link" data-contact="facebook" data-label="Facebook" href="https://www.facebook.com/kat.catskid"><span class="icon" data-icon="facebook"></span><span class="visually-hidden">Facebook</span></a>
-                        <a class="social-link" data-contact="x" data-label="X" href="https://x.com/KathMari1217"><span class="icon" data-icon="x"></span><span class="visually-hidden">X</span></a>
-                        <a class="social-link" data-contact="github" data-label="GitHub" href="https://github.com/Kathleah17"><span class="icon" data-icon="github"></span><span class="visually-hidden">GitHub</span></a>
-                    </div>
-                </aside>
+                            <span>Scan for Instagram</span>
+                        </span>
+                    </span>
+                    <a class="contact-pill" data-contact="facebook" data-label="Facebook" href="https://www.facebook.com/kat.catskid">
+                        <span class="icon pill-icon pill-facebook" data-icon="facebook"></span>
+                        <span>Facebook</span>
+                    </a>
+                    <a class="contact-pill" data-contact="x" data-label="X" href="https://x.com/KathMari1217">
+                        <span class="icon pill-icon pill-x" data-icon="x"></span>
+                        <span>X</span>
+                    </a>
+                    <a class="contact-pill" data-contact="github" data-label="GitHub" href="https://github.com/Kathleah17">
+                        <span class="icon pill-icon pill-github" data-icon="github"></span>
+                        <span>GitHub</span>
+                    </a>
+                </nav>
+                <div class="contact-actions">
+                    <button class="btn btn-mint" type="button" id="schedule-meeting">Schedule a meeting</button>
+                    <button class="btn btn-ghost" type="button" id="reveal-email" aria-expanded="false" aria-controls="email-panel">Send an email</button>
+                </div>
+                <div id="email-panel" hidden>
+                    <a class="btn btn-ghost" id="hiring-inquiry" href="mailto:kathleaht17@gmail.com">Hiring? Send an inquiry</a>
+                    <form id="inquiry-form" class="inquiry-form" novalidate>
+                        <p class="note">This saves a note for Kathleah. It does not send email by itself.</p>
+                        <label class="hp-field">Company website <input name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true"></label>
+                        <div class="form-grid">
+                            <label class="float-field">
+                                <input name="name" placeholder=" " required maxlength="120" autocomplete="name">
+                                <span>Name</span>
+                            </label>
+                            <label class="float-field">
+                                <input name="email" type="email" placeholder=" " required maxlength="200" autocomplete="email">
+                                <span>Email</span>
+                            </label>
+                            <label class="float-field">
+                                <input name="company" placeholder=" " maxlength="160" autocomplete="organization">
+                                <span>Company</span>
+                            </label>
+                            <label class="float-field">
+                                <input name="role" placeholder=" " maxlength="160" autocomplete="organization-title">
+                                <span>Role</span>
+                            </label>
+                            <label class="float-field span-2">
+                                <textarea name="message" placeholder=" " required maxlength="4000" rows="4"></textarea>
+                                <span>Message</span>
+                            </label>
+                        </div>
+                        <button class="btn contact-submit" type="submit">Send message</button>
+                        <p id="inquiry-status" class="status" role="status" hidden></p>
+                    </form>
+                </div>
                 <div class="contact-pending">
                     <h3 id="contact-todo-title" class="contact-todo-title">Still to add</h3>
                     <ul class="todo-list" id="contact-todo-list"></ul>
