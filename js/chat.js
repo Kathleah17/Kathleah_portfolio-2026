@@ -85,13 +85,25 @@
                 return item.title + (item.issuer ? " from " + item.issuer : "") + ".";
             }).join(" ");
         }
-        if (/contact|email|hire|book|meeting|schedule|reach/.test(q)) {
+        if (/contact|email|hire|book|meeting|schedule|reach|whatsapp|instagram|linkedin|facebook/.test(q)) {
             var contact = data.contact || {};
-            var parts = ["The contact section is the place to write to Kathleah: " + contactHref() + "."];
-            if (usable(contact.email)) parts.push("Email: " + contact.email + ".");
-            if (usable(contact.bookingUrl) && String(contact.bookingUrl).indexOf("https://") === 0) parts.push("A meeting page is published at " + contact.bookingUrl + ".");
-            else parts.push("A meeting link is not published yet.");
-            if (usable(contact.github) && String(contact.github).indexOf("http") === 0) parts.push("GitHub: " + contact.github + ".");
+            var labels = [
+                ["email", "Email"],
+                ["whatsapp", "WhatsApp"],
+                ["linkedin", "LinkedIn"],
+                ["instagram", "Instagram"],
+                ["facebook", "Facebook"],
+                ["x", "X"],
+                ["github", "GitHub"]
+            ];
+            var parts = ["You can reach Kathleah from the contact section (" + contactHref() + ")."];
+            labels.forEach(function (pair) {
+                var value = contact[pair[0]];
+                if (!usable(value)) return;
+                if (pair[0] === "email") parts.push("Email: " + value + ".");
+                else if (String(value).indexOf("http") === 0) parts.push(pair[1] + ": " + value + ".");
+            });
+            if (usable(contact.bookingUrl) && String(contact.bookingUrl).indexOf("https://") === 0) parts.push("Meeting page: " + contact.bookingUrl + ".");
             return parts.join(" ");
         }
         if (/hello|hi\b|hey/.test(q)) return "Hello. You can ask about skills, experience, projects, certificates, or how to get in touch.";

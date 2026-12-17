@@ -923,6 +923,60 @@ a:hover {
     box-shadow: var(--neu-inset);
 }
 
+.contact-brands {
+    position: relative;
+    z-index: 3;
+}
+
+.qr-wrap {
+    position: relative;
+    display: inline-flex;
+}
+
+.qr-pop {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 0.55rem);
+    z-index: 5;
+    width: 168px;
+    padding: 0.55rem 0.55rem 0.45rem;
+    border-radius: 16px;
+    background: #fff;
+    color: #141311;
+    box-shadow: 0 12px 28px rgba(20, 19, 17, 0.28);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(6px);
+}
+
+.qr-pop img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+}
+
+.qr-pop span {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.qr-wrap:hover .qr-pop,
+.qr-wrap:focus-within .qr-pop {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .qr-pop {
+        transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+}
+
 .social-row {
     display: flex;
     flex-wrap: wrap;
@@ -1051,7 +1105,7 @@ a:hover {
     justify-content: flex-end;
     min-height: 620px;
     border-radius: 28px;
-    overflow: hidden;
+    overflow: visible;
     background: #1a1816;
     isolation: isolate;
 }
@@ -1060,6 +1114,7 @@ a:hover {
     position: absolute;
     inset: 0;
     overflow: hidden;
+    border-radius: 28px;
 }
 
 .contact-portrait {
